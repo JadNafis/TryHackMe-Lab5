@@ -53,7 +53,9 @@
 
 - **Procedure:** Computed the MD5 and SHA-256 hashes of `lambobytelotushotel@gmail.com` (using `echo -n` so a trailing newline does not alter the hash) and used the resulting hash/lookup to locate Lambo's Gravatar profile.
 
-- `echo "<base64_string>" | base64 -d`
+- **echo -n "lambobytelotushotel@gmail.com" | md5sum**
+
+- **echo -n "lambobytelotushotel@gmail.com" | sha256sum**
    
 
    <img width="1912" height="847" alt="image" src="https://github.com/user-attachments/assets/ff50998b-a661-44fc-8f8a-52343dfe4e7b" />
@@ -71,7 +73,7 @@
 
 - **Procedure:** Inspected the discovered Gravatar profile bio, and decoded it using base64 -d.
    
-  Command Executed: 'echo | base64 -d'
+  Command Executed: `echo "<base64_string>" | base64 -d`
 
    <img width="767" height="195" alt="Screenshot 2026-11-21 153220" src="https://github.com/user-attachments/assets/834bf3f2-6d82-44bb-b34d-5b6d1c13c487" />
 
@@ -86,3 +88,4 @@
    <img width="1070" height="148" alt="Screenshot 2026-11-21 154344" src="https://github.com/user-attachments/assets/9e6c6f13-c25d-4276-adef-213506a787d0" />
 
     - **Findings & Significance:** TryHackMe accepted the flag, validating the full OSINT chain from chat transcript analysis to email hash pivoting and Base64 decoding.
+    - **Note that the flag was submitted and accepted in TryHackMe.**
