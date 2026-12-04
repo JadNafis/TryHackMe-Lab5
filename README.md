@@ -22,9 +22,9 @@
 
 ---
 
-## 3. Step-by-Step Walkthrough
+## 3.0 Step-by-Step Walkthrough
 
-### 1. Download the Task File in Room Access and Analyze the Conversation
+### 3.1 Download the Task File in Room Access and Analyze the Conversation
 
 - **Procedure:** Downloaded the task material from the TryHackMe room and read through the conversation between **Ponzi - Influencer** and **Lambo!** to gather initial OSINT leads.
    
@@ -33,8 +33,11 @@
    <img width="943" height="640" alt="Screenshot 2026-11-21 144414" src="https://github.com/user-attachments/assets/212c7689-edc3-4d57-8cd0-0592ca488c57" />
 
    - **Findings & Significance:** Extracted key identifiers from the transcript, including the **Byte Lotus** hotel/resort reference, the email address **`lambobytelotushotel@gmail.com`**, and context around Lambo's online footprint. These details anchor subsequent OSINT lookups.
+
+---
+
    
-### 2. Recognize the Clue in the Conversation by Lambo
+### 3.2 Recognize the Clue in the Conversation by Lambo
 
 - **Procedure:** Focused on Lambo's statements in the chat log to identify platform hints or claims about deleted/wiped profiles.
 
@@ -46,9 +49,12 @@
 ---
 
 
-3. **Generate Email Hashes & Locate Gravatar Profile:**
+### 3.3 Generate Email Hashes & Locate Gravatar Profile:
 
 - **Procedure:** Computed the MD5 and SHA-256 hashes of `lambobytelotushotel@gmail.com` (using `echo -n` so a trailing newline does not alter the hash) and used the resulting hash/lookup to locate Lambo's Gravatar profile.
+
+- echo -n "lambobytelotushotel@gmail.com" | md5sum
+echo -n "lambobytelotushotel@gmail.com" | sha256sum
    
 
    <img width="1912" height="847" alt="image" src="https://github.com/user-attachments/assets/ff50998b-a661-44fc-8f8a-52343dfe4e7b" />
@@ -56,13 +62,15 @@
 
    <img width="1882" height="738" alt="Screenshot 2026-11-21 152410" src="https://github.com/user-attachments/assets/24e84020-0457-42bc-b21c-436a0a65eff2" />
    
-  - **Findings & Significance:** Generated the MD5 and SHA-256 digests ([paste MD5/SHA-256 hash values if shown in screenshot]) and successfully located the Gravatar profile associated with lambobytelotushotel@gmail.com. Because Gravatar maps email hashes to user profiles and metadata, hashing the email bridges a private/contact identifier to a public profile.
+
+  - **Findings & Significance:** Generated the MD5 and SHA-256 digests and successfully located the Gravatar profile associated with lambobytelotushotel@gmail.com. Because Gravatar maps email hashes to user profiles and metadata, hashing the email bridges a private/contact identifier to a public profile.
+
 
 ---
    
-4. **Decode the Base64 string You Found In The Profile Bio:**
+### 3.4 Decode the Base64 string You Found In The Profile Bio:
 
-- **Procedure:** Inspected the discovered Gravatar profile bio, spotted an encoded string ([paste or describe the Base64 string found in the bio]), and decoded it using base64 -d.
+- **Procedure:** Inspected the discovered Gravatar profile bio, and decoded it using base64 -d.
    
   Command Executed: 'echo | base64 -d'
 
@@ -72,7 +80,7 @@
 
 ---
 
-5. **Copy the Decoded Flag, Paste It Into TryHackMe, And Submit:**
+### 3.5 Copy the Decoded Flag, Paste It Into TryHackMe, And Submit:
 
 - **Procedure:** Copied the decoded flag value from the terminal and submitted it into the TryHackMe room answer field.
    
